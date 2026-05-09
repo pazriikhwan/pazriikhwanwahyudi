@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#720404;
+        }
+
+        .phone{
+            width:360px;
+            background:white;
+            border-radius:35px;
+            padding:40px 30px;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+            position:relative;
+        }
+
+        .camera{
+            width:18px;
+            height:18px;
+            background:black;
+            border-radius:50%;
+            position:absolute;
+            top:12px;
+            left:50%;
+            transform:translateX(-50%);
+        }
+
+        h1{
+            text-align:center;
+            font-size:50px;
+            color:#100101;
+            margin-top:30px;
+            line-height:55px;
+        }
+
+        .sub{
+            text-align:center;
+            color:#999;
+            margin:25px 0;
+            font-size:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:10px;
+            color:#999;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-bottom:2px solid #6d0808;
+            margin-bottom:35px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-bottom:2px solid #0f0303;
+        }
+
+        button{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:12px;
+            background:#a10404;
+            color:rgb(172, 7, 7);
+            font-size:24px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#640505;
+        }
+
+        .hasil{
+            margin-top:25px;
+            padding:15px;
+            background:#870808;
+            border-radius:10px;
+            display:none;
+        }
+
+        .hasil p{
+            color:#760808;
+            font-size:15px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="phone">
+
+        <div class="camera"></div>
+
+        <h1>Forgot<br>Password</h1>
+
+        <p class="sub">New Password</p>
+
+        <form id="forgotForm">
+
+            <label>EMAIL</label>
+
+            <input 
+                type="email" 
+                id="email"
+                placeholder="hello@reallygreatsite.com"
+                required
+            >
+
+            <button type="submit">Send</button>
+
+        </form>
+
+        <div class="hasil" id="hasil">
+            <p>Email reset password berhasil dikirim ke:</p>
+            <p><b id="outEmail"></b></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("forgotForm");
+
+        form.addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+
+            document.getElementById("outEmail").innerText = email;
+
+            document.getElementById("hasil").style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+</html>
